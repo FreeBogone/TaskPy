@@ -20,7 +20,7 @@ datasources:
 
 smtp_sources:
   smtp_source_1:
-    server: "npsb-smtp.battery.mfg"
+    server: "smtp-server-here"
     port: 25
 
 tasks:
