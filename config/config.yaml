@@ -1,0 +1,120 @@
+presets:
+  # Common day patterns
+  weekdays: &weekdays [Monday, Tuesday, Wednesday, Thursday, Friday]
+  everyday: &everyday [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  allday: &allday [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  shift-change: &shift-change [6]
+  midnight: &midnight [0]
+  midday: &midday [12]
+
+# times run from 0 (12am) -> 23 (11pm)
+# weekdays run from 0 (Monday) -> 6 (Sunday)
+
+timezone: "America/Chicago"
+
+testing_mode: true
+
+datasources:
+  datasource_1:
+    sql_alchemy_string: ""
+
+smtp_sources:
+  smtp_source_1:
+    server: "npsb-smtp.battery.mfg"
+    port: 25
+
+tasks:
+  test:
+    enabled: true
+    module: "tasks.test"
+    schedule:
+      type: "certain_hours"
+      days: *everyday
+      hours: *allday
+    params:
+      message: "Testing the scheduler"
+
+  # example configs
+  # hello:
+  #   enabled: true
+  #   module: "tasks.hello"
+  #   schedule:
+  #     type: "certain_hours"
+  #     days: *everyday
+  #     hours: *allday
+  #   params:
+  #     message: "Testing the scheduler"
+
+  # daily_hello:
+  #   enabled: true
+  #   module: "tasks.dailyhello"
+  #   schedule:
+  #     type: "daily"
+  #     time: "13:00"
+  #   params:
+  #     message: "Testing the Daily scheduler"
+
+  # weekly_hello:
+  #   enabled: true
+  #   module: "tasks.weeklyhello"
+  #   schedule:
+  #     type: "weekly"
+  #     weekday: "thursday" # thursday
+  #     time: "13:00"
+  #   params:
+  #     message: "Testing the weekly scheduler"
+
+  # monthly_hello:
+  #   enabled: true
+  #   module: "tasks.monthlyhello"
+  #   schedule:
+  #     type: "monthly"
+  #     day: 1 # first day of the month
+  #     time: "13:00"
+  #   params:
+  #     message: "Testing the monthly scheduler"
+
+  # move_network_files:
+  #   enabled: true
+  #   module: "tasks.move_files"
+  #   schedule:
+  #     type: "hourly"
+  #     minute: 15
+  #   params:
+  #     source: "\\\\serverA\\share1"
+  #     destination: "\\\\serverB\\archive"
+  #     overwrite: false
+
+  # daily_sales_email:
+  #   enabled: true
+  #   module: "tasks.db_email_report"
+  #   schedule:
+  #     type: "daily"
+  #     time: "07:00"
+  #   params:
+  #     query: "SELECT * FROM sales WHERE sale_date = CAST(GETDATE() AS DATE)"
+  #     recipients:
+  #       - "finance@company.com"
+  #       - "sales@company.com"
+
+  # weekly_cleanup:
+  #   enabled: true
+  #   module: "tasks.move_files"
+  #   schedule:
+  #     type: "weekly"
+  #     weekday: "sunday"
+  #     time: "02:00"
+  #   params:
+  #     source: "\\\\server\\temp"
+  #     destination: "\\\\server\\archive"
+  #     delete_source: true
+
+  # month_end_report:
+  #   enabled: true
+  #   module: "tasks.generate_excel"
+  #   schedule:
+  #     type: "monthly"
+  #     day: 1
+  #     time: "06:30"
+  #   params:
+  #     output_path: "\\\\server\\reports\\month_end.xlsx"
